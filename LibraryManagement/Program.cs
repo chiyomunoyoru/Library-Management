@@ -1,12 +1,18 @@
 ﻿using LibraryManagement.Models;
 using LibraryManagement.UI;
+using LibraryManagement.Managers;
 
 class Program
 {
+    public static Dictionary<int, Book> Library = new Dictionary<int, Book>
+    {
+        {1, new (1, "FirstBook", "Someone", "First Redaction", "Really cool book.", "Education", 4.1m, new DateOnly(2023, 07, 12))}
+    };
+
+    public static BookManager manager = new BookManager(Library);
     static void Main(string[] args)
     {
-        Book book = new Book(1, "Dauni", "Eblani", "Huesosi", "Ebanutie", "Huita", 4.5m, new DateOnly(2022, 5, 17));
-        Console.WriteLine(book.ShowBook());
+        Console.WriteLine($"{manager.FindBookById(1).ShowBook()}");
         Console.ReadLine();
     }
 }
