@@ -12,7 +12,7 @@ class Program
     public static BookManager manager = new BookManager(Library);
     static void Main(string[] args)
     {
-        Console.WriteLine($"{manager.FindBookById(1).ShowBook()}");
+        Console.WriteLine();
         Console.ReadLine();
     }
 }
