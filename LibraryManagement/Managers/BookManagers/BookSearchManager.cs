@@ -1,6 +1,6 @@
-﻿namespace LibraryManagement.Managers;
+﻿using LibraryManagement.Models;
 
-using LibraryManagement.Models;
+namespace LibraryManagement.Managers.BookManagers;
 
 public class BookSearchManager
 {
@@ -12,17 +12,7 @@ public class BookSearchManager
     
     private static void DoesntContainId(int id)
     {
-        throw new KeyNotFoundException($"Book with id {id} not found");
-    }
-
-    private static void DoesntContainTitle(string title)
-    {
-        throw new KeyNotFoundException($"Book with title {title} not found");
-    }
-
-    private static void DoesntContainGenre(string genre)
-    {
-        throw new KeyNotFoundException($"Book with genre {genre} not found");
+        throw new KeyNotFoundException($"Book with id {id} was not found!");
     }
     
     // Searching
@@ -40,9 +30,6 @@ public class BookSearchManager
         foreach (var book in _dictionary.Values)
         {
             if (string.Equals(book.Title, title, StringComparison.OrdinalIgnoreCase)) books.Add(book);
-            {
-                books.Add(book);
-            }
         }
         
         return books;

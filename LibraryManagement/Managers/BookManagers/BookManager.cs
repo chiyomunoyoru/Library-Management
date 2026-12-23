@@ -1,6 +1,6 @@
 ﻿using LibraryManagement.Models;
 
-namespace LibraryManagement.Managers;
+namespace LibraryManagement.Managers.BookManagers;
 
 public class BookManager
 {

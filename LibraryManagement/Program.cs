@@ -1,18 +1,20 @@
 ﻿using LibraryManagement.Models;
-using LibraryManagement.UI;
-using LibraryManagement.Managers;
+using LibraryManagement.Managers.BookManagers;
+using LibraryManagement.UI.ConsoleUIs;
 
 class Program
 {
-    public static Dictionary<int, Book> Library = new Dictionary<int, Book>
+    static Dictionary<int, Book> Library = new Dictionary<int, Book>
     {
         {1, new (1, "FirstBook", "Someone", "First Redaction", "Really cool book.", "Education", 4.1m, new DateOnly(2023, 07, 12))}
     };
 
-    public static BookManager manager = new BookManager(Library);
+    static BookManager manager = new BookManager(Library);
+    static BookSearchManager searchManager = new BookSearchManager(Library);
+    
+    static ConsoleUi consoleui = new ConsoleUi(manager, searchManager);
     static void Main(string[] args)
     {
-        Console.WriteLine();
-        Console.ReadLine();
+        consoleui.Run();
     }
 }
