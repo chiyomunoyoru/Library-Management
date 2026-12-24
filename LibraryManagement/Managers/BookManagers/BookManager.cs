@@ -4,7 +4,7 @@ namespace LibraryManagement.Managers.BookManagers;
 
 public class BookManager
 {
-    private Dictionary<int, Book> _dictionary;
+    private readonly Dictionary<int, Book> _dictionary;
     private readonly BookSearchManager _searchManager;
     public BookManager(Dictionary<int, Book> dictionary)
     {
@@ -14,9 +14,8 @@ public class BookManager
 
     public void AddBook(Book book)
     {
-        if (_dictionary.ContainsKey(book.Id))
-            throw new ArgumentException($"Book with id {book.Id} is already added");
-        _dictionary.Add(book.Id, book);
+        if (!_dictionary.TryAdd(book.Id, book))
+            throw new  ArgumentException($"Book with id {book.Id} already exists.",  nameof(book));
     }
 
     // Update methods | Id

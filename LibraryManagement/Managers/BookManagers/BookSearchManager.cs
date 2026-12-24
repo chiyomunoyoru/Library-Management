@@ -10,17 +10,16 @@ public class BookSearchManager
         _dictionary = dictionary;
     }
     
-    private static void DoesntContainId(int id)
-    {
-        throw new KeyNotFoundException($"Book with id {id} was not found!");
-    }
-    
     // Searching
 
     public Book SearchBookById(int id)
     {
-        if (!_dictionary.ContainsKey(id)) DoesntContainId(id);
-        return _dictionary[id];
+        if (_dictionary.Count == 0)
+            throw new ArgumentException("\n Library is empty. \n");
+        
+        if (!_dictionary.TryGetValue(id, out Book? book))
+            throw new KeyNotFoundException($"Book with id {id} was not found!");
+        return book;
     }
 
     public List<Book> SearchBookByTitle(string title)
@@ -68,6 +67,18 @@ public class BookSearchManager
             if (string.Equals(book.Publisher, publisher, StringComparison.OrdinalIgnoreCase)) books.Add(book);
         }
         
+        return books;
+    }
+
+    public List<Book> SearchBookByLanguage(string language)
+    {
+        List<Book> books = new List<Book>();
+
+        foreach (var book in _dictionary.Values)
+        {
+            if (string.Equals(book.Language, language, StringComparison.OrdinalIgnoreCase)) books.Add(book);
+        }
+
         return books;
     }
 }

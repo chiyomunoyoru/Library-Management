@@ -36,8 +36,8 @@ public class ConsoleUi
             switch (userInput)
             {
                 case "fb": findBook.Run(); break;
-                case "sa": manageBooks.Run(); break;
-                case "ml": break;
+                case "sa": break;
+                case "ml": manageBooks.Run(); break;
                 case "ext":
                 {
                     Console.WriteLine($"\n {_rDash} Leaving from program. Press enter to continue... {_rDash} \n");

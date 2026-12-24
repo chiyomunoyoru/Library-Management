@@ -113,6 +113,7 @@ public class Book
         }
     }
     
+    
     public Book(int id,
         string title,
         string author,
@@ -120,7 +121,8 @@ public class Book
         string description,
         string genre,
         decimal rating,
-        DateOnly releasedate)
+        DateOnly releasedate,
+        string language)
     {
         Id = id;
         Title = title;
@@ -130,6 +132,7 @@ public class Book
         Genre = genre;
         Rating = rating;
         ReleaseDate = releasedate;
+        Language = language;
     }
 
     public string ShowBook()
@@ -140,6 +143,7 @@ public class Book
                $"Description: {Description}\n" +
                $"Genre: {Genre}.\n" +
                $"Rating: {Rating}\n" +
-               $"Release date: {ReleaseDate}";
+               $"Release date: {ReleaseDate}\n" +
+               $"Language: {Language}\n";
     }
 }

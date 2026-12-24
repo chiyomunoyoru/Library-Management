@@ -7,10 +7,7 @@ public class FindBookUi
     private readonly string _fDash = new string('-', 10);
     
     private readonly BookSearchManager _searchManager;
-    public FindBookUi(BookSearchManager searchManager)
-    {
-        _searchManager = searchManager;
-    }
+    public FindBookUi(BookSearchManager searchManager) { _searchManager = searchManager; }
     
     public void Run()
     {
@@ -25,6 +22,7 @@ public class FindBookUi
                               $"\n fg - Find books by genre." +
                               $"\n fa - Find books by author." +
                               $"\n fp - Find books by publisher." +
+                              $"\n fl - Find books by language." +
                               $"\n\n rtn - Return to main menu.\n");
             string? userInput = Console.ReadLine();
 
@@ -46,9 +44,6 @@ public class FindBookUi
 
                         var book =  _searchManager.SearchBookById(id);
                         
-                        if (book == null)
-                            throw new InvalidOperationException($"There is no book with this id: {id}.");
-
                         Console.Write($"\n {_fDash} The book has been successfully found! {_fDash} \n" +
                                       $"\n{book.ShowBook()} \n" +
                                       $"\n {_fDash} Press enter to continue... {_fDash} \n");
@@ -61,16 +56,16 @@ public class FindBookUi
                         Console.WriteLine($"\n {_fDash} Searching book by title {_fDash} \n" +
                                           $"\n Enter title:\n");
                         string? title = Console.ReadLine();
-                        if (string.IsNullOrEmpty(title))
-                            throw new ArgumentException("Invalid input.");
+                        if (string.IsNullOrWhiteSpace(title))
+                            throw new ArgumentException("Invalid title.");
                         
                         var books =  _searchManager.SearchBookByTitle(title);
 
                         if (books.Count == 0)
                         {
-                            Console.WriteLine($"\n {_fDash} There is no book with title: {title}. {_fDash} \n");
+                            Console.WriteLine($"\n {_fDash} There is no books with title: {title}. {_fDash} \n");
                         }
-                        if (books.Count == 1)
+                        else if (books.Count == 1)
                         {
                             Console.WriteLine($"\n {_fDash} The book has been successfully found! {_fDash} \n");
                             foreach (var book in books) Console.WriteLine($"\n{book.ShowBook()}\n");
@@ -91,21 +86,21 @@ public class FindBookUi
                         Console.WriteLine($"\n {_fDash} Searching book by genre {_fDash} \n" +
                                           $"\n Enter genre:\n");
                         string? genre = Console.ReadLine();
-                        if (string.IsNullOrEmpty(genre))
-                            throw new ArgumentException("Invalid input.");
+                        if (string.IsNullOrWhiteSpace(genre))
+                            throw new ArgumentException("Invalid genre.");
                         
                         var books =  _searchManager.SearchBookByGenre(genre);
 
                         if (books.Count == 0)
-                            Console.WriteLine($"\n {_fDash} There is no book with genre: {genre}. {_fDash} \n");
-                        if (books.Count == 1)
+                            Console.WriteLine($"\n {_fDash} There is no books with genre: {genre}. {_fDash} \n");
+                        else if (books.Count == 1)
                         {
                             Console.WriteLine($"\n {_fDash} The book has been successfully found! {_fDash} \n");
                             foreach (var book in books) Console.WriteLine($"\n{book.ShowBook()}\n");
                         }
                         else
                         {
-                            Console.WriteLine($"\n {_fDash} The book has been successfully found! There is {books.Count} books. {_fDash} \n");
+                            Console.WriteLine($"\n {_fDash} The books has been successfully found! There is {books.Count} books. {_fDash} \n");
                             foreach (var book in books) Console.WriteLine($"\n{book.ShowBook()}\n");
                         }
 
@@ -119,14 +114,14 @@ public class FindBookUi
                         Console.WriteLine($"\n {_fDash} Searching book by author {_fDash} \n" +
                                           $"\n Enter author:\n");
                         string? author = Console.ReadLine();
-                        if (string.IsNullOrEmpty(author))
-                            throw new ArgumentException("Invalid input.");
+                        if (string.IsNullOrWhiteSpace(author))
+                            throw new ArgumentException("Invalid author.");
                         
                         var books =  _searchManager.SearchBookByAuthor(author);
 
                         if (books.Count == 0)
-                            Console.WriteLine($"\n {_fDash} There is no book by: {author}. {_fDash} \n");
-                        if (books.Count == 1)
+                            Console.WriteLine($"\n {_fDash} There is no books by: {author}. {_fDash} \n");
+                        else if (books.Count == 1)
                         {
                             Console.WriteLine($"\n {_fDash} The book has been successfully found! {_fDash} \n");
                             foreach (var book in books) Console.WriteLine($"\n{book.ShowBook()}\n");
@@ -147,14 +142,42 @@ public class FindBookUi
                         Console.WriteLine($"\n {_fDash} Searching book by publisher {_fDash} \n" +
                                           $"\n Enter publisher:\n");
                         string? publisher = Console.ReadLine();
-                        if (string.IsNullOrEmpty(publisher))
-                            throw new ArgumentException("Invalid input.");
+                        if (string.IsNullOrWhiteSpace(publisher))
+                            throw new ArgumentException("Invalid publisher.");
                         
                         var books =  _searchManager.SearchBookByPublisher(publisher);
 
                         if (books.Count == 0)
-                            Console.WriteLine($"\n {_fDash} There is no book by: {publisher}. {_fDash} \n");
-                        if (books.Count == 1)
+                            Console.WriteLine($"\n {_fDash} There is no books by: {publisher}. {_fDash} \n");
+                        else if (books.Count == 1)
+                        {
+                            Console.WriteLine($"\n {_fDash} The book has been successfully found! {_fDash} \n");
+                            foreach (var book in books) Console.WriteLine($"\n{book.ShowBook()}\n");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"\n {_fDash} The book has been successfully found! There is {books.Count} books. {_fDash} \n");
+                            foreach (var book in books) Console.WriteLine($"\n{book.ShowBook()}\n");
+                        }
+
+                        Console.WriteLine($"\n {_fDash} Press enter to continue... {_fDash} \n");
+                        Console.ReadLine();
+                        break;
+                    }
+                    case "fl":
+                    {
+                        Console.Clear();
+                        Console.WriteLine($"\n {_fDash} Searching book by language {_fDash} \n" +
+                                          $"\n Enter language:\n");
+                        string? language = Console.ReadLine();
+                        if (string.IsNullOrWhiteSpace(language))
+                            throw new ArgumentException("Invalid publisher.");
+                        
+                        var books =  _searchManager.SearchBookByLanguage(language);
+
+                        if (books.Count == 0)
+                            Console.WriteLine($"\n {_fDash} There is no books in {language} here. {_fDash} \n");
+                        else if (books.Count == 1)
                         {
                             Console.WriteLine($"\n {_fDash} The book has been successfully found! {_fDash} \n");
                             foreach (var book in books) Console.WriteLine($"\n{book.ShowBook()}\n");
