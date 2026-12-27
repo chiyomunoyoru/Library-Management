@@ -17,14 +17,19 @@ public class BookManager
         if (!_dictionary.TryAdd(book.Id, book))
             throw new  ArgumentException($"Book with id {book.Id} already exists.",  nameof(book));
     }
-
-    // Update methods | Id
     
     public void RemoveBookById(int id)
     {
         _searchManager.SearchBookById(id);
         _dictionary.Remove(id);
     }
+
+    public IEnumerable<Book> ShowBooks()
+    {
+        return _dictionary.Values;
+    }
+    
+    // Update methods | Id
 
     public void UpdateBookTitleById(int id, string uTitle)
     {

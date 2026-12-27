@@ -5,10 +5,10 @@ namespace LibraryManagement.UI.ConsoleUIs;
 
 public class ManageBooksUi
 {
-    private readonly string _mDash = new string('-', 10);
+    private readonly string _mDash = new ('-', 10);
     
     private readonly BookManager _bookManager;
-    private UpdateBookUi _updateBook;
+    private readonly UpdateBookUi _updateBook;
 
     public ManageBooksUi(BookManager manager)
     {

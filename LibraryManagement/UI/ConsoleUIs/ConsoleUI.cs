@@ -6,13 +6,31 @@ public class ConsoleUi
 {
     private readonly BookManager _manager;
     private readonly BookSearchManager _searchManager;
+
+    private void ShowBooks(BookManager manager)
+    {
+        var books = manager.ShowBooks().ToList();
+        
+        Console.Clear();
+        Console.Write("\x1b[3J");
+        Console.WriteLine($"\n {_rDash} There is {books.Count()} books {_rDash} \n");
+        
+        foreach (var book in books)
+        {
+            Console.WriteLine($"\n{book.ShowBook()}\n");
+        }
+        
+        Console.WriteLine($"\n {_rDash} Press enter to continue... {_rDash} \n");
+        Console.ReadLine();
+    }
+    
     public ConsoleUi(BookManager manager, BookSearchManager searchManager)
     {
         _manager = manager;
         _searchManager = searchManager;
     }
     
-    private readonly string _rDash = new string('-', 15);
+    private readonly string _rDash = new ('-', 15);
     
     public void Run()
     {
@@ -36,7 +54,7 @@ public class ConsoleUi
             switch (userInput)
             {
                 case "fb": findBook.Run(); break;
-                case "sa": break;
+                case "sa": ShowBooks(_manager); break;
                 case "ml": manageBooks.Run(); break;
                 case "ext":
                 {
@@ -44,6 +62,12 @@ public class ConsoleUi
                     Console.ReadLine();
                     uiActive = false;
                     break;
+                }
+                default:
+                {
+                    Console.WriteLine($"\n {_rDash} Unknown option. Press enter to try again... {_rDash} \n");
+                    Console.ReadLine();
+                    continue;
                 }
             }
         }

@@ -4,7 +4,7 @@ namespace LibraryManagement.UI.ConsoleUIs;
 
 public class FindBookUi
 {
-    private readonly string _fDash = new string('-', 10);
+    private readonly string _fDash = new ('-', 10);
     
     private readonly BookSearchManager _searchManager;
     public FindBookUi(BookSearchManager searchManager) { _searchManager = searchManager; }
@@ -33,6 +33,7 @@ public class FindBookUi
                     case "fi":
                     {
                         Console.Clear();
+                        Console.Write("\x1b[3J");
                         Console.WriteLine($"\n {_fDash} Searching book by Id {_fDash} \n" +
                                           $"\n Enter Id:\n");
                         if (!int.TryParse(Console.ReadLine(), out int id))
@@ -53,6 +54,7 @@ public class FindBookUi
                     case "ft":
                     {
                         Console.Clear();
+                        Console.Write("\x1b[3J");
                         Console.WriteLine($"\n {_fDash} Searching book by title {_fDash} \n" +
                                           $"\n Enter title:\n");
                         string? title = Console.ReadLine();
@@ -83,6 +85,7 @@ public class FindBookUi
                     case "fg":
                     {
                         Console.Clear();
+                        Console.Write("\x1b[3J");
                         Console.WriteLine($"\n {_fDash} Searching book by genre {_fDash} \n" +
                                           $"\n Enter genre:\n");
                         string? genre = Console.ReadLine();
@@ -111,6 +114,7 @@ public class FindBookUi
                     case "fa":
                     {
                         Console.Clear();
+                        Console.Write("\x1b[3J");
                         Console.WriteLine($"\n {_fDash} Searching book by author {_fDash} \n" +
                                           $"\n Enter author:\n");
                         string? author = Console.ReadLine();
@@ -138,7 +142,8 @@ public class FindBookUi
                     }
                     case "fp":
                     {
-                        Console.Clear();
+                        Console.Clear(); 
+                        Console.Write("\x1b[3J");
                         Console.WriteLine($"\n {_fDash} Searching book by publisher {_fDash} \n" +
                                           $"\n Enter publisher:\n");
                         string? publisher = Console.ReadLine();
@@ -167,6 +172,7 @@ public class FindBookUi
                     case "fl":
                     {
                         Console.Clear();
+                        Console.Write("\x1b[3J");
                         Console.WriteLine($"\n {_fDash} Searching book by language {_fDash} \n" +
                                           $"\n Enter language:\n");
                         string? language = Console.ReadLine();

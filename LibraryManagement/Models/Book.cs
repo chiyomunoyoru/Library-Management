@@ -27,7 +27,6 @@ public class Book
     }
 
     private string _author;
-
     public string Author
     {
         get => _author;
@@ -52,7 +51,6 @@ public class Book
     }
 
     private string _genre;
-
     public string Genre
     {
         get => _genre;
@@ -101,14 +99,13 @@ public class Book
     }
 
     private decimal _rating;
-
     public decimal Rating
     {
         get => _rating;
         set
         {
             if (value < 1 || value > 5)
-                throw new ArgumentOutOfRangeException(nameof(value));
+                throw new ArgumentOutOfRangeException(nameof(value), "\n Rating value out of range!\n");
             _rating = value;
         }
     }
