@@ -8,7 +8,13 @@ public class ManageBooksUi
     private readonly string _mDash = new string('-', 10);
     
     private readonly BookManager _bookManager;
-    public ManageBooksUi(BookManager manager, BookSearchManager searchManager) { _bookManager = manager; }
+    private UpdateBookUi _updateBook;
+
+    public ManageBooksUi(BookManager manager)
+    {
+        _bookManager = manager;
+        _updateBook = new UpdateBookUi(manager);
+    }
 
     public void Run()
     {
@@ -31,7 +37,7 @@ public class ManageBooksUi
                     case "ab":
                     {
                         Console.Clear();
-                        Console.WriteLine($"\n {_mDash} Set the parameters {_mDash}\n" +
+                        Console.WriteLine($"\n {_mDash} Set the Id {_mDash}\n" +
                                           $"\n Set id: \n");
 
                         if (!int.TryParse(Console.ReadLine(), out int id))
@@ -132,6 +138,11 @@ public class ManageBooksUi
                             $"\n {_mDash} Returning to main menu. Press enter to continue... {_mDash} \n");
                         Console.ReadLine();
                         mActive = false;
+                        break;
+                    }
+                    case "ub":
+                    {
+                        _updateBook.Run();
                         break;
                     }
                     default:

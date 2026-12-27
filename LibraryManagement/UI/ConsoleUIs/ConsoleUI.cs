@@ -17,7 +17,7 @@ public class ConsoleUi
     public void Run()
     {
         FindBookUi findBook = new FindBookUi(_searchManager);
-        ManageBooksUi manageBooks = new ManageBooksUi(_manager, _searchManager);
+        ManageBooksUi manageBooks = new ManageBooksUi(_manager);
         
         bool uiActive = true;
 
